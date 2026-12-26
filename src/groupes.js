@@ -1,0 +1,18 @@
+// Groupes musculaires utilisés par l'onglet Mouvements : clé -> [nom affiché, expression sur le nom anglais du modèle]
+export const GROUPES = {
+  dorsal: ['Grand dorsal', /^Latissimus/], grand_rond: ['Grand rond', /^Teres major/], trap_sup: ['Trapèze supérieur', /^Descending part of trap/], trap_moy: ['Trapèze moyen', /^Transverse part of trap/], trap_inf: ['Trapèze inférieur', /^Ascending part of trap/],
+  rhomboides: ['Rhomboïdes', /^Rhomboid/], elev_scap: ['Élévateur de la scapula', /^Levator scapulae/], dentele: ['Dentelé antérieur', /^Serratus anterior/],
+  pec: ['Grand pectoral (sternal)', /Sternocostal head of pect|Abdominal part of pect/], pec_clav: ['Grand pectoral (claviculaire)', /^Clavicular head of pect/], pec_min: ['Petit pectoral', /^Pectoralis minor/],
+  delt_ant: ['Deltoïde antérieur', /^Clavicular part of deltoid/], delt_moy: ['Deltoïde moyen', /^Acromial part of deltoid/], delt_post: ['Deltoïde postérieur', /spinal part of deltoid/],
+  supra: ['Supra-épineux', /^Supraspinatus/], infra: ['Infra-épineux et petit rond', /^(Infraspinatus|Teres minor)/], subscap: ['Subscapulaire', /^Subscapularis/],
+  biceps: ['Biceps brachial', /head of biceps brachii/], brachial: ['Brachial', /^Brachialis/], brachiorad: ['Brachio-radial', /^Brachioradialis/], coraco: ['Coraco-brachial', /^Coracobrachialis/],
+  triceps: ['Triceps, chefs latéral et médial', /^(Lateral|Medial) head of triceps/], tri_long: ['Triceps, chef long', /^Long head of triceps/], ancone: ['Anconé', /^Anconeus/],
+  pronateurs: ['Ronds et carré pronateurs', /pronator teres|^Pronator quadratus/], supinateur: ['Supinateur', /^Supinator/],
+  flech_av: ['Fléchisseurs des doigts et du poignet', /flexor digitorum superficialis|^Flexor digitorum profundus|flexor carpi|^Flexor carpi|^Flexor pollicis longus|^Palmaris longus/], ext_av: ['Extenseurs du poignet', /^Extensor carpi|extensor carpi|^Extensor digitorum\.?$/],
+  droit_abdo: ['Droit de l’abdomen', /^Rectus abdominis/], obl_ext: ['Oblique externe', /^External abdominal oblique/], obl_int: ['Oblique interne', /^Internal abdominal oblique/], transverse: ['Transverse de l’abdomen', /^Transversus abdominis/],
+  erecteurs: ['Érecteurs du rachis', /^(Longissimus|Iliocostalis|Spinalis) .*(thoracis|lumborum)/], multifides: ['Multifides', /^Multifidus/], carre_lomb: ['Carré des lombes', /^Quadratus lumborum/],
+  psoas: ['Psoas-iliaque', /^(Psoas major|Iliacus)/], g_fessier: ['Grand fessier', /^Gluteus maximus/], m_fessier: ['Moyen et petit fessiers', /^Gluteus (medius|minimus)/], tfl: ['Tenseur du fascia lata', /^Tensor fasciae/], rot_hanche: ['Rotateurs profonds de hanche', /^(Piriformis muscle|Superior gemellus|Inferior gemellus|Obturator internus|Quadratus femoris)/],
+  adducteurs: ['Adducteurs', /^\(?Adductor (longus|brevis|magnus|minimus)|^Gracilis|^Pectineus/], droit_fem: ['Droit fémoral', /^Rectus femoris/], vastes: ['Vastes du quadriceps', /^Vastus/], ischios: ['Ischio-jambiers', /head of biceps femoris|^Semitendinosus|^Semimembranosus/], sartorius: ['Sartorius', /^Sartorius/],
+  gastro: ['Gastrocnémiens', /head of gastrocnemius/], soleaire: ['Soléaire', /^Soleus/], tib_ant: ['Tibial antérieur', /^Tibialis anterior/], tib_post: ['Tibial postérieur', /^Tibialis posterior/], fibulaires: ['Fibulaires', /^Fibularis (longus|brevis)/], ext_ort: ['Extenseurs des orteils', /^Extensor (digitorum|hallucis) longus/], flech_ort: ['Fléchisseurs des orteils', /^Flexor (digitorum|hallucis) longus/],
+  scm: ['Sterno-cléido-mastoïdien', /^Sternocleidomastoid/], flech_cou: ['Fléchisseurs profonds du cou', /^Longus (colli|capitis)/], ext_cou: ['Extenseurs du cou', /^(Splenius|Semispinalis (capitis|colli))/], diaphragme: ['Diaphragme', /^Diaphragm$/],
+};

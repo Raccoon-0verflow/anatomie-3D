@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr" data-ton="sombre">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sous la peau</title>
+<meta name="description" content="Anatomie humaine en 3D, en français, pour étudiants en santé : corps entier, 18 mouvements, 5 opérations guidées, quiz et index des muscles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3Cpath d='M2 14V2h5v12zM9 8V2h5v6zM9 14v-4h5v4z' fill='%23c4402c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script>try{document.documentElement.dataset.ton=localStorage.getItem('ton')==='clair'?'clair':'sombre'}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body data-page="accueil">
+
+<header id="barre">
+  <a id="nom" href="#accueil"></a>
+  <div id="pages">
+    <nav aria-label="Pages"><a class="b" href="#anatomie">Anatomie</a><a class="b" href="#mouvements">Mouvements</a><a class="b" href="#chirurgie">Chirurgie</a><a class="b" href="#quiz">Quiz</a><a class="b" href="#index">Index</a></nav>
+    <form class="chercheur" id="chercheur" role="search"><label class="cherche"><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="9" cy="9" r="6.5"/><path d="m14 14 6 6"/></svg><span class="vh">Chercher un muscle, un os, un nerf</span><input type="search" id="cherche" placeholder="Chercher" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="trouves"></label><ul class="trouves" id="trouves" role="listbox" aria-label="Résultats" hidden></ul></form>
+    <button class="b" id="ton" type="button"></button>
+  </div>
+  <button class="b" id="loupe" type="button" aria-expanded="false">Chercher</button>
+  <button class="b" id="menu" type="button" aria-expanded="false" aria-controls="pages">Menu</button>
+</header>
+
+<main id="page" tabindex="-1"></main>
+
+<main id="examen" tabindex="-1" hidden>
+  <div id="cadre">
+    <canvas id="vue" aria-label="Corps humain en 3D, à faire tourner à la souris ou au doigt"></canvas>
+    <p id="legende"></p>
+    <p id="orient" aria-hidden="true"></p><p class="rep" id="rep-g" aria-hidden="true"></p><p class="rep" id="rep-d" aria-hidden="true"></p>
+    <div id="echelle" aria-hidden="true"></div>
+    <div id="commandes"><div id="vues" data-dans="chirurgie"></div>
+    <details id="affichage"><summary class="b">Affichage</summary><div><label class="coche"><input type="checkbox" id="qualite" checked><span>Ombres fines</span></label><p><output id="ips">Images par seconde : fais tourner la vue</output></p><p id="lent" hidden>Très lent : vérifie que l’accélération graphique est activée dans les paramètres du navigateur.</p></div></details></div>
+    <div id="avis" role="status" aria-live="polite" hidden></div>
+    <div id="charge" role="status"><p>Chargement du corps</p><progress id="avance" max="100" value="1"></progress><p id="recu"></p></div>
+  </div>
+
+  <div id="lecteur" data-dans="mouvements"><button class="b f" id="lecture" type="button">Pause</button><input type="range" id="temps" min="0" max="1000" value="0" aria-label="Avancement du geste"><label class="b choix-v">Vitesse <select id="vitesse"><option value=".25">0,25×</option><option value=".5">0,5×</option><option value="1" selected>1×</option><option value="1.5">1,5×</option></select></label><button class="b" id="seuls" type="button" aria-pressed="false">Muscles actifs seuls</button></div>
+  <div id="plateau" data-dans="chirurgie" role="group" aria-label="Instruments"></div>
+
+  <section class="colonne" id="gauche" data-dans="anatomie" aria-labelledby="r-titre">
+    <h1 id="r-titre"></h1><p class="sous">11 couches à montrer ou à cacher</p>
+    <div id="liste-couches"></div>
+    <div class="pied"><a class="b" href="#anatomie">Autre région</a><button class="b" id="a-voir" type="button">Tout réafficher</button></div>
+  </section>
+
+  <section class="colonne droite" id="fiche" data-dans="anatomie" aria-live="polite">
+    <div id="f-vide"><h2>Touche une pièce</h2><p class="sous">Un muscle, un os, un nerf : sa fiche s’affiche ici.</p></div>
+    <div id="f-plein" hidden><h2 id="f-nom"></h2><p id="f-part"></p><dl id="f-info"></dl><p id="f-note" class="note"></p>
+    <div class="pied"><button class="b" id="f-isoler" type="button" aria-pressed="false">Isoler</button><button class="b" id="f-masquer" type="button">Masquer</button><button class="b" id="f-centrer" type="button">Centrer</button></div></div>
+  </section>
+
+  <section class="colonne droite" id="questions" data-dans="quiz" aria-labelledby="q-titre">
+    <h1 id="q-titre"></h1><p id="q-texte" aria-live="polite"></p><div id="q-choix" class="choix"></div><p id="q-retour" aria-live="polite"></p>
+    <div class="pied"><p id="q-score"></p><button class="b f" id="q-suite" type="button" hidden>Suivante</button><button class="b" id="q-aide" type="button">Je ne sais pas</button><a class="b" href="#quiz">Autre quiz</a></div>
+  </section>
+
+  <section class="colonne droite" id="effort" data-dans="mouvements">
+    <h1 id="m-titre"></h1><p class="sous" id="m-sous"></p>
+    <ul id="liste-muscles"></ul><div id="m-pourquoi"></div>
+    <div class="pied"><a class="b" href="#mouvements">Autre geste</a><a class="b" id="m-suivant"></a></div>
+  </section>
+
+  <section class="colonne droite" id="etapes" data-dans="chirurgie">
+    <h1 id="e-titre"></h1><p class="sous" id="e-sous"></p><div id="e-corps"></div>
+  </section>
+</main>
+
+<div id="bulle" hidden></div>
+<noscript><p class="note">Ce site a besoin de JavaScript pour afficher le corps en 3D.</p></noscript>
+<script>if(location.protocol==='file:')document.getElementById('page').textContent='Lance la page avec un petit serveur (python3 -m http.server), pas en ouvrant ce fichier directement.'</script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

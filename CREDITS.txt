@@ -1,0 +1,28 @@
+MODÈLES 3D
+
+BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International
+(licence d'origine : CC BY-SA 2.1 Japan). https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0, par Gauthier Kervyn et Marcin Zielinski.
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+Modèles repris ou adaptés par Z-Anatomy :
+- "Brainder" et "White matter", University of Washington
+- "Cranial Nerves and Foramina", University of Dundee, CAHID, CC-BY 4.0
+- "Anatomy of the Inner Ear", University of Dundee School of Medicine, CC-BY-NC-SA 4.0 (pas d'usage commercial)
+- "Kidney", Lissie Cowley, CC-BY-NC 4.0 (pas d'usage commercial)
+
+Modifications pour ce projet : extraction du corps entier, conversion des axes, peau reconstruite, fermée et resserrée au genou,
+épaississement des vaisseaux et des nerfs, tissus repoussés hors des os, noms français corrigés, calcul des
+centres et des axes articulaires, des poids d'animation, des fibres musculaires et des distances aux os.
+Les fichiers de models/ et les images de img/ sont donc distribués sous CC BY-SA 4.0 :
+https://creativecommons.org/licenses/by-sa/4.0/deed.fr
+Exception : le rein et l'oreille interne gardent la licence de leurs auteurs, citée plus haut. Tant qu'ils sont
+dans models/, l'ensemble ne peut pas servir à un usage commercial.
+
+LOGICIEL ET POLICE
+
+Three.js : licence MIT (vendor/three/LICENSE.txt).
+Police Sofia Sans Semi Condensed, © 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1 (vendor/fonts/LICENSE.txt).
+
+Outil pédagogique : ni dispositif médical, ni simulateur validé pour la formation chirurgicale.

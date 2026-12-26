@@ -1,0 +1,7 @@
+{
+  "name": "outils",
+  "private": true,
+  "type": "module",
+  "description": "Essais du site et fabrication des modèles",
+  "devDependencies": { "playwright": "^1.50.0" }
+}
