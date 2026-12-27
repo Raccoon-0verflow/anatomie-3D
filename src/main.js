@@ -22,7 +22,7 @@ async function va() {
   for (const a of $('pages').querySelectorAll('a')) { const la = a.hash === '#' + r.page; a.classList.toggle('f', la); if (la) a.setAttribute('aria-current', r.id ? 'true' : 'page'); else a.removeAttribute('aria-current'); }
   $('page').hidden = !!r.id; $('examen').hidden = !r.id;
   if (!r.id) {
-    vue3d?.dort(); $('page').innerHTML = pages[r.page](NOM); await pages.APRES[r.page]?.($('page')); if (n !== passage) return; const f = $('page').querySelector('.chercheur'); if (f) recherche(f); majTon();
+    vue3d?.dort(); $('page').innerHTML = pages[r.page](); await pages.APRES[r.page]?.($('page')); if (n !== passage) return;
     scrollTo(0, retour ? defile.get(affichee) || 0 : 0); if (!premier) $('page').focus({ preventScroll: true }); return;
   }
   $('page').textContent = ''; $('examen').dataset.o = r.page; scrollTo(0, 0);
@@ -35,9 +35,9 @@ $('nom').textContent = NOM;
 
 // ------------------------------------------------------------------ clair ou sombre
 const ton = () => document.documentElement.dataset.ton;
-function majTon() { $('ton').textContent = ton() === 'clair' ? 'Sombre' : 'Clair'; for (const b of document.querySelectorAll('[data-met]')) { const la = b.dataset.met === ton(); b.classList.toggle('f', la); b.setAttribute('aria-pressed', la); } }
+function majTon() { $('ton').textContent = ton() === 'clair' ? 'Sombre' : 'Clair'; }
 function metTon(t) { document.documentElement.dataset.ton = t; try { localStorage.setItem('ton', t); } catch { } majTon(); vue3d?.ton(); }
-$('ton').onclick = () => metTon(ton() === 'clair' ? 'sombre' : 'clair'); $('page').addEventListener('click', e => { const b = e.target.closest('[data-met]'); if (b) metTon(b.dataset.met); });
+$('ton').onclick = () => metTon(ton() === 'clair' ? 'sombre' : 'clair');
 
 // ------------------------------------------------------------------ menu du téléphone, champ de recherche replié
 function ouvreMenu(m) { B.dataset.ouvert = m; $('menu').setAttribute('aria-expanded', m === 'menu'); $('loupe').setAttribute('aria-expanded', m === 'cherche'); $('menu').textContent = m === 'menu' ? 'Fermer' : 'Menu'; if (m === 'cherche') $('cherche').focus(); }

@@ -16,6 +16,7 @@ Nom provisoire du site : « Sous la peau ».
 
 | Page | Contenu |
 |---|---|
+| Accueil | Présentation : à quoi ça sert, ce qu'on apprend, comment ça marche |
 | Anatomie | Corps entier et 9 régions, 11 couches à montrer ou à cacher, une fiche par muscle |
 | Mouvements | 18 gestes animés, chaque muscle coloré selon son effort |
 | Chirurgie | 5 opérations guidées pas à pas et une pratique libre |
@@ -44,6 +45,7 @@ Rien à installer, rien à compiler : HTML, CSS, JavaScript, et Three.js fourni 
 | `src/anatomie.js`, `src/quiz.js`, `src/mouvements.js`, `src/chirurgie.js` | une page 3D chacun |
 | `src/fiches.js`, `src/gestes.js`, `src/interventions.js` | le contenu : muscles, gestes, étapes des opérations |
 | `src/coupe.js`, `src/chantier.js`, `src/actes.js` | calcul des incisions, de l'écartement, du sang, des sutures |
+| `photos/` | les photos de la page d'accueil |
 | `models/` | le corps, en JSON |
 | `outils/` | essais automatiques et fabrication des modèles |
 
@@ -92,7 +94,8 @@ node angles.mjs                                         # cherche le meilleur an
 
 Le détail est dans [CREDITS.txt](CREDITS.txt) et sur la page « Sources et crédits » du site.
 
-- **Modèles et images** (`models/`, `img/`, `apercus/`) : adaptés de [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (CC BY 4.0) et de [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (CC BY-SA 4.0). Ils sont partagés sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), sauf les deux pièces ci-dessous.
+- **Modèles et images** (`models/`, `img/`, et les vues 3D de `apercus/`) : adaptés de [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) (CC BY 4.0) et de [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) (CC BY-SA 4.0). Ils sont partagés sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), sauf les deux pièces ci-dessous.
 - **Pas d'usage commercial en l'état** : le rein (« Kidney », Lissie Cowley, CC BY-NC 4.0) et l'oreille interne (« Anatomy of the Inner Ear », University of Dundee, CC BY-NC-SA 4.0) l'interdisent. Il faudrait d'abord remplacer ces deux modèles.
+- **Photos de l'accueil** (`photos/`) : CC BY 2.0, recadrées. Auteurs et liens dans [CREDITS.txt](CREDITS.txt). Elles apparaissent aussi dans `apercus/accueil.jpg`.
 - **Three.js** : MIT. **Sofia Sans** : SIL Open Font License 1.1.
 - **Code du site** : aucune licence choisie pour l'instant.

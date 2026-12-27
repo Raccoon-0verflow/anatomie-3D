@@ -20,9 +20,21 @@ https://creativecommons.org/licenses/by-sa/4.0/deed.fr
 Exception : le rein et l'oreille interne gardent la licence de leurs auteurs, citée plus haut. Tant qu'ils sont
 dans models/, l'ensemble ne peut pas servir à un usage commercial.
 
+PHOTOS DE L'ACCUEIL (photos/)
+
+Publiées sur Flickr sous licence CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/), retrouvées par Open Images.
+Recadrées et converties en WebP. Leurs auteurs ne sont pas liés à ce site.
+- grimpe.webp : "Untitled" (sans titre), Adam Kubalica, https://www.flickr.com/photos/magnezja/8181461797
+- amphi.webp : "_DSC5858.ARW", Ben Abdallah Abdel Karim, https://www.flickr.com/photos/karim2k/9687067768
+- dos.webp : "Untitled" (sans titre), adrian valenzuela, https://www.flickr.com/photos/adrianv/8707518319
+- squat.webp : "@dustinaskins on his way back up. #crossfit", Travis Isaacs, https://www.flickr.com/photos/tbisaacs/7454055608
+- bloc.webp : "IMG_2938", ReSurge International, https://www.flickr.com/photos/interplast/9310438316
+- piste.webp : "Paralympics 2012", robertsharp, https://www.flickr.com/photos/robertsharp59/7951883954
+- javelot.webp : "BXP135630", tableatny, https://www.flickr.com/photos/53370644@N06/4975878855
+
 LOGICIEL ET POLICE
 
 Three.js : licence MIT (vendor/three/LICENSE.txt).
-Police Sofia Sans Semi Condensed, © 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1 (vendor/fonts/LICENSE.txt).
+Polices Sofia Sans Semi Condensed et Extra Condensed, © 2019 The Sofia Sans Project Authors, SIL Open Font License 1.1 (vendor/fonts/LICENSE.txt).
 
 Outil pédagogique : ni dispositif médical, ni simulateur validé pour la formation chirurgicale.
